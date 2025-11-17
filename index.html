@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colombia Tours - Paquetes de Turismo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-map-location-dot"></i>
+                <span>Colombia Tours</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#paquetes">Paquetes</a></li>
+                <li><a href="#destinos">Destinos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Descubre la Magia de Colombia</h1>
+            <p>Vive experiencias inolvidables en los destinos más hermosos de América del Sur</p>
+            <button class="btn btn-primary" onclick="document.getElementById('paquetes').scrollIntoView({behavior: 'smooth'})">
+                Ver Paquetes
+            </button>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Destinos destacados -->
+    <section id="destinos" class="destinos">
+        <div class="container">
+            <h2>Destinos Principales</h2>
+            <div class="destinos-grid">
+                <div class="destino-card">
+                    <div class="destino-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop')"></div>
+                    <h3>Cartagena</h3>
+                    <p>Ciudad histórica con playas y arquitectura colonial</p>
+                </div>
+                <div class="destino-card">
+                    <div class="destino-image" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop')"></div>
+                    <h3>Tayrona</h3>
+                    <p>Naturaleza virgen donde la montaña se encuentra con el mar</p>
+                </div>
+                <div class="destino-card">
+                    <div class="destino-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop')"></div>
+                    <h3>Eje Cafetero</h3>
+                    <p>La región productora de café más importante del mundo</p>
+                </div>
+                <div class="destino-card">
+                    <div class="destino-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop')"></div>
+                    <h3>Bogotá</h3>
+                    <p>La capital con museos, gastronomía y vida nocturna</p>
+                </div>
+                <div class="destino-card">
+                    <div class="destino-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop')"></div>
+                    <h3>Santa Marta</h3>
+                    <p>Puerta de entrada a aventuras en el caribe colombiano</p>
+                </div>
+                <div class="destino-card">
+                    <div class="destino-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop')"></div>
+                    <h3>Medellín</h3>
+                    <p>La ciudad de la eterna primavera con innovación y cultura</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paquetes de Tours -->
+    <section id="paquetes" class="paquetes">
+        <div class="container">
+            <h2>Nuestros Paquetes</h2>
+            <div class="filtros">
+                <button class="filtro-btn active" onclick="filtrarPaquetes('todos')">Todos</button>
+                <button class="filtro-btn" onclick="filtrarPaquetes('playa')">Playas</button>
+                <button class="filtro-btn" onclick="filtrarPaquetes('montaña')">Montaña</button>
+                <button class="filtro-btn" onclick="filtrarPaquetes('ciudad')">Ciudades</button>
+                <button class="filtro-btn" onclick="filtrarPaquetes('aventura')">Aventura</button>
+            </div>
+            <div class="paquetes-grid" id="paquetesContainer">
+                <!-- Los paquetes se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para detalles del paquete -->
+    <div id="packageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-body">
+                <p id="modalDescription"></p>
+                <div class="modal-details">
+                    <div class="detail">
+                        <i class="fas fa-calendar"></i>
+                        <span id="modalDays"></span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-users"></i>
+                        <span id="modalPeople"></span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalPlaces"></span>
+                    </div>
+                </div>
+                <div class="itinerario">
+                    <h3>Itinerario</h3>
+                    <ul id="modalItinerary"></ul>
+                </div>
+                <div class="incluye">
+                    <h3>Incluye</h3>
+                    <ul id="modalIncludes"></ul>
+                </div>
+                <div class="precio-modal">
+                    <span id="modalPrice"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="reservarPaquete()">Reservar Ahora</button>
+                <button class="btn btn-secondary" onclick="cerrarModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonios -->
+    <section class="testimonios">
+        <div class="container">
+            <h2>Lo que Dicen Nuestros Clientes</h2>
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"La experiencia fue increíble. El equipo fue muy profesional y atento a todos los detalles."</p>
+                    <h4>María García</h4>
+                    <span>México</span>
+                </div>
+                <div class="testimonio-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Visitamos lugares hermosos y conocimos la verdadera cultura colombiana. ¡Recomendado 100%!"</p>
+                    <h4>Carlos López</h4>
+                    <span>España</span>
+                </div>
+                <div class="testimonio-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"El mejor viaje que he hecho. Las playas, la comida, la gente... ¡Todo fue perfecto!"</p>
+                    <h4>Ana Rodríguez</h4>
+                    <span>Argentina</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section class="porquenos">
+        <div class="container">
+            <h2>¿Por Qué Elegirnos?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Experiencia Verificada</h3>
+                    <p>Más de 10 años guiando a viajeros por Colombia</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Guías Profesionales</h3>
+                    <p>Equipo experimentado y apasionado por el turismo</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Viajes Seguros</h3>
+                    <p>Todos nuestros tours están asegurados y son seguros</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Mejores Precios</h3>
+                    <p>Paquetes competitivos sin compromiso en calidad</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>Atención 24/7</h3>
+                    <p>Soporte permanente durante tu viaje</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-plane"></i>
+                    <h3>Flexibilidad</h3>
+                    <p>Paquetes personalizables según tus necesidades</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+57 (1) 234-5678</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@colombiatours.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Carrera 7 #122-33, Bogotá, Colombia</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Lunes - Viernes: 9am - 6pm<br>Sábado: 10am - 4pm</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contacto-form" id="contactForm" onsubmit="enviarFormulario(event)">
+                    <input type="text" placeholder="Tu Nombre" required>
+                    <input type="email" placeholder="Tu Email" required>
+                    <input type="text" placeholder="Asunto" required>
+                    <textarea placeholder="Tu Mensaje" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Colombia Tours</h4>
+                    <p>Tu agencia de viajes de confianza en Colombia</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#paquetes">Paquetes</a></li>
+                        <li><a href="#destinos">Destinos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Suscríbete para ofertas especiales</p>
+                    <form class="newsletter-form" onsubmit="suscribirse(event)">
+                        <input type="email" placeholder="Tu email" required>
+                        <button type="submit" class="btn btn-primary">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Colombia Tours. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
